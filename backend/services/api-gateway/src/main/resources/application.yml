@@ -1,0 +1,77 @@
+server:
+  port: 8080
+
+spring:
+  webflux:
+    netty:
+      max-header-size: 16KB # Default is 8KB
+
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: true
+              lower-case-service-id: true
+
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowed-origins:
+                  - "http://localhost:4200"
+                  - "http://localhost:8080"
+                allowed-methods:
+                  - GET
+                  - POST
+                  - PUT
+                  - DELETE
+                  - OPTIONS
+                  - PATCH
+                allowed-headers: "*"
+                allow-credentials: true
+                max-age: 3600
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui/index.html
+    urls:
+      - name: User Service
+        url: /v3/api-docs/user-service
+      - name: Course Service
+        url: /v3/api-docs/course-service
+      - name: Enrollment Service
+        url: /v3/api-docs/enrollment-service
+      - name: Payment Service
+        url: /v3/api-docs/payment-service
+      - name: Review Service
+        url: /v3/api-docs/review-service
+    csrf:
+      enabled: false
+  api-docs:
+    enabled: true
+
+app:
+  jwt:
+    secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+    expiration-ms: 3600000
+    refresh-token-expiration-ms: 2592000000
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,gateway,routes,filters
+  endpoint:
+    health:
+      show-details: always

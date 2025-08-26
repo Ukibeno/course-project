@@ -1,0 +1,2 @@
+#org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+#com.javadev.security_library.config.LibraryAutoConfiguration

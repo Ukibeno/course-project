@@ -1,0 +1,5 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+com.javadev.common_library.config.CommonBeanConfig,\
+com.javadev.common_library.config.JacksonConfig,\
+com.javadev.common_library.config.KafkaConfig,\
+com.javadev.common_library.config.WebClientConfig

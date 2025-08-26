@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ExternalStorageConfigurationManager" enabled="true" />
+  <component name="MavenProjectsManager">
+    <option name="originalFiles">
+      <list>
+        <option value="$PROJECT_DIR$/backend/shared/common-library/pom.xml" />
+        <option value="$PROJECT_DIR$/backend/shared/security-library/pom.xml" />
+        <option value="$PROJECT_DIR$/backend/services/user-service/pom.xml" />
+        <option value="$PROJECT_DIR$/backend/services/service-registry/pom.xml" />
+        <option value="$PROJECT_DIR$/backend/services/api-gateway/pom.xml" />
+        <option value="$PROJECT_DIR$/backend/services/academic-service/pom.xml" />
+        <option value="$PROJECT_DIR$/backend/services/course-service/pom.xml" />
+        <option value="$PROJECT_DIR$/backend/services/enrollment-service/pom.xml" />
+        <option value="$PROJECT_DIR$/backend/services/notification-service/pom.xml" />
+        <option value="$PROJECT_DIR$/backend/services/payment-service/pom.xml" />
+        <option value="$PROJECT_DIR$/backend/services/review-service/pom.xml" />
+        <option value="$PROJECT_DIR$/backend/services/config-server/pom.xml" />
+        <option value="$PROJECT_DIR$/backend/services/authentication-service/pom.xml" />
+      </list>
+    </option>
+    <option name="ignoredFiles">
+      <set>
+        <option value="$PROJECT_DIR$/backend/services/academic-service/pom.xml" />
+        <option value="$PROJECT_DIR$/backend/services/authentication-service/pom.xml" />
+        <option value="$PROJECT_DIR$/backend/services/config-server/pom.xml" />
+        <option value="$PROJECT_DIR$/backend/services/notification-service/pom.xml" />
+      </set>
+    </option>
+    <option name="workspaceImportForciblyTurnedOn" value="true" />
+  </component>
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_21" default="true" project-jdk-name="openjdk-21" project-jdk-type="JavaSDK">
+    <output url="file://$PROJECT_DIR$/out" />
+  </component>
+</project>

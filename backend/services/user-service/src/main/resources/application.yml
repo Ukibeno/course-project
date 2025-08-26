@@ -1,0 +1,81 @@
+server:
+  port: 8081 # Port for User Service
+
+spring:
+  application:
+    name: user-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/user_db
+    username: user
+    password: password
+  jpa:
+    hibernate:
+      ddl-auto: validate # Use 'validate' in production, 'update' for dev with caution
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: true
+
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+
+management: # Actuator endpoints
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus # Expose useful endpoints
+  endpoint:
+    health:
+      show-details: always
+    metrics:
+      enabled: true
+
+app:
+  jwt:
+    secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+    # Use a very strong, ideally externalized secret
+    expiration-ms: 3600000 # 1 hour
+    refresh-token-expiration-ms: 2592000000 # 30 days in milliseconds (30 * 24 * 60 * 60 * 1000)
+    refresh-token-expiration-days: 30
+
+base-url: http://localhost:8080    # This should be the API Gateway URL in a real setup
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+    fetch-registry: true
+    register-with-eureka: true
+    registry-fetch-interval-seconds: 30
+  instance:
+    prefer-ip-address: true
+    lease-renewal-interval-in-seconds: 30
+    lease-expiration-duration-in-seconds: 90
+    hostname: user-service
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui/index.html
+    enabled: false
+    tags-sorter: alpha
+    operations-sorter: method
+  api-docs:
+    path: /v3/api-docs
+    enabled: true
+
+security:
+   schemes:
+      - name: bearer
+        type: http
+        bearerFormat: JWT
+        scheme: bearer
+
+logging:
+      level:
+        root: INFO
+        com.javadev.user_service: DEBUG
+        org.hibernate.SQL: DEBUG
